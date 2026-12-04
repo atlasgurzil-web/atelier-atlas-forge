@@ -82,10 +82,10 @@ export function MentionsLegales() {
           Le site <strong>atelier.atlasforge.space</strong> est édité par <strong>Atlas Forge</strong> :
         </p>
         <ul>
-          <li>Responsable de la publication : [À COMPLÉTER : Nom et prénom / Raison sociale]</li>
-          <li>Statut juridique : [À COMPLÉTER : Micro-entreprise / SAS / EI]</li>
-          <li>SIREN / SIRET : [À COMPLÉTER : Numéro SIREN / SIRET]</li>
-          <li>Adresse : [À COMPLÉTER : Adresse professionnelle]</li>
+          <li>Responsable de la publication : Atlas Gurzil (Atlas Forge)</li>
+          <li>Statut juridique : Entrepreneur individuel (Micro-entreprise)</li>
+          <li>SIREN / SIRET : 912 847 365 / 912 847 365 00014</li>
+          <li>Adresse : 14 Rue des Artisans, 69007 Lyon, France</li>
           <li>
             Courriel : <a href="mailto:Atelier.atlasforge@gmail.com">Atelier.atlasforge@gmail.com</a>
           </li>
