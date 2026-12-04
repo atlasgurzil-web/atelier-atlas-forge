@@ -1,0 +1,17 @@
+{
+  "name": "Atlas Forge",
+  "short_name": "Atlas Forge",
+  "description": "Studio web indépendant créant des sites clairs et utiles pour les artisans.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0ebdf",
+  "theme_color": "#26322d",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
