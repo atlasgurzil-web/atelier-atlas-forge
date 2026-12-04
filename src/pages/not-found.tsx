@@ -1,7 +1,13 @@
+import { useEffect } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, Hammer } from 'lucide-react';
 
 export default function NotFound() {
+  useEffect(() => {
+    document.title = 'Page introuvable (404) | Atlas Forge';
+    document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow');
+  }, []);
+
   return (
     <main className="not-found-page">
       <div className="not-found-brand">

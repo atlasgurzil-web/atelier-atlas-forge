@@ -1,0 +1,22 @@
+# Atlas Forge
+
+> Studio web indépendant qui conçoit des sites clairs, rapides et utiles pour les artisans et métiers manuels.
+
+## Pages principales
+
+- [Accueil — Atlas Forge](https://atelier.atlasforge.space/): Présentation du studio, méthode de travail et accès aux six démonstrations métiers.
+
+## Démonstrations métiers
+
+- [Serrurier — Serrurerie & sécurité](https://atelier.atlasforge.space/demo/serrurier): Maquette de site et boutique de démonstration pour un artisan serrurier.
+- [Peintre — Peinture & finitions](https://atelier.atlasforge.space/demo/peintre): Maquette de site et boutique de démonstration pour un artisan peintre.
+- [Électricien — Électricité & rénovation](https://atelier.atlasforge.space/demo/electricien): Maquette de site et boutique de démonstration pour un artisan électricien.
+- [Charpentier — Charpente & menuiserie](https://atelier.atlasforge.space/demo/charpentier): Maquette de site et boutique de démonstration pour un artisan charpentier.
+- [Solaire — Solaire & autoconsommation](https://atelier.atlasforge.space/demo/solaire): Maquette de site et boutique de démonstration pour un installateur solaire.
+- [Chauffagiste — Chauffage & confort](https://atelier.atlasforge.space/demo/chauffagiste): Maquette de site et boutique de démonstration pour un artisan chauffagiste.
+
+## Informations légales & contact
+
+- [Mentions légales](https://atelier.atlasforge.space/mentions-legales): Informations éditeur, hébergeur et avertissement sur le caractère fictif des démonstrations.
+- [Politique de confidentialité](https://atelier.atlasforge.space/politique-confidentialite): Traitement des données personnelles conforme au RGPD.
+- [Contact](mailto:Atelier.atlasforge@gmail.com): Contacter Atlas Forge par courriel.
