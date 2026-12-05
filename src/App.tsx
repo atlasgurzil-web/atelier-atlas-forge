@@ -4,7 +4,7 @@ import NotFound from '@/pages/not-found';
 import { Accessibilite, MentionsLegales, PolitiqueConfidentialite, PolitiqueCookies } from '@/pages/legal';
 import { Route, Switch, useLocation, Router as WouterRouter, Link } from 'wouter';
 import type { CSSProperties, ReactNode } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Hammer, Menu, Minus, Plus, ShoppingBag, X, Wrench, Zap, Sun, Paintbrush, Flame, ShieldCheck, Truck, CircleHelp, LockKeyhole, PackageCheck, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Copy, Hammer, Menu, Minus, Plus, ShoppingBag, X, Wrench, Zap, Sun, Paintbrush, Flame, ShieldCheck, Truck, CircleHelp, LockKeyhole, PackageCheck, Sparkles } from 'lucide-react';
 
 const demos = [
   { slug:'serrurier', trade:'Serrurier', label:'Serrurerie & sécurité', title:'La sécurité, sans compromis.', subtitle:'Des serrures bien posées. Des conseils clairs. Un artisan à votre porte quand il le faut.', image:'/locksmith.webp', ink:'#27382f', accent:'#c69a57', pale:'#ece8da', category:'Sécurité', location:'Zone d’intervention', intro:'Une porte qui ferme bien, c’est déjà l’esprit tranquille.', icon:LockKeyhole, items:[['Cylindre européen renforcé','Protection quotidienne, carte de propriété incluse.','69,00 €','Sécurité'],['Serrure multipoints 3 points','Fermeture sûre pour porte d’entrée.','189,00 €','Serrures'],['Verrou de sûreté en laiton','Un complément solide, finition laiton brossé.','48,00 €','Verrous'],['Poignée blindée','Protection du cylindre et prise en main confortable.','96,00 €','Accessoires']] },
@@ -57,9 +57,63 @@ function Mark({ inverse=false }: {inverse?:boolean}) {
   return <span className={`brand-mark ${inverse?'inverse':''}`}><span className="brand-symbol"><span></span><span></span><span></span></span><span className="brand-name">ATLAS<span>FORGE</span></span></span>;
 }
 function Header() {
-  return <header className="portfolio-header"><Link href="/" aria-label="Atlas Forge, accueil" data-testid="link-home"><Mark/></Link><nav className="portfolio-nav"><a href="#methode">Notre approche</a><a href="#demos">Les démonstrations</a><a href="#contact">Parlons de votre site <ArrowUpRight size={14}/></a></nav><a href="#demos" className="header-cta" data-testid="link-explore">Voir les exemples <ArrowRight size={15}/></a><a className="mobile-menu" href="#demos" aria-label="Aller aux exemples"><Menu/></a></header>;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  return (
+    <header className="portfolio-header">
+      <Link href="/" aria-label="Atlas Forge, accueil" data-testid="link-home">
+        <Mark />
+      </Link>
+      <nav id="portfolio-nav" className={`portfolio-nav ${menuOpen ? 'open' : ''}`}>
+        <a href="#methode" onClick={() => setMenuOpen(false)}>Notre approche</a>
+        <a href="#demos" onClick={() => setMenuOpen(false)}>Les démonstrations</a>
+        <a href="#contact" onClick={() => setMenuOpen(false)}>Parlons de votre site <ArrowUpRight size={14} /></a>
+      </nav>
+      <a href="#demos" className="header-cta" data-testid="link-explore">Voir les exemples <ArrowRight size={15} /></a>
+      <button
+        type="button"
+        className="mobile-menu"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-expanded={menuOpen}
+        aria-controls="portfolio-nav"
+        aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+        data-testid="button-mobile-menu"
+      >
+        {menuOpen ? <X /> : <Menu />}
+      </button>
+    </header>
+  );
 }
 function Portfolio() {
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('Atelier.atlasforge@gmail.com');
+      setCopied(true);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   usePageMetadata(
     'Atlas Forge | Sites web pour artisans',
     'Atlas Forge crée des sites web clairs et utiles pour les artisans. Explorez six boutiques de démonstration pour les métiers manuels.',
@@ -102,7 +156,7 @@ function Portfolio() {
     <section className="manifesto" id="methode"><div className="manifesto-label tag">Ce qu’on fabrique</div><h2 className="display">Un site qui travaille<br/>aussi bien que <i>vous.</i></h2><div className="manifesto-bottom"><p>Pas de grand discours d’agence. Un site pensé autour de votre métier, vos services et les questions que vos clients se posent avant de vous appeler.</p><div className="manifesto-stamp"><Wrench size={24}/><span>DU CONCRET,<br/>BIEN FAIT.</span></div></div></section>
     <section className="offer-grid"><div className="offer-intro"><span className="tag">Un atelier, pas une usine</span><h2 className="display">Votre savoir-faire<br/>en pleine lumière.</h2><p>On part de votre quotidien : les chantiers, les questions fréquentes, les bons gestes. Puis on construit une vitrine digitale qui vous ressemble et aide vos clients à passer à l’action.</p><a href="#contact" className="line-link">Comment on travaille <ArrowRight size={14}/></a></div><div className="offer-points"><article><b>01</b><div><h3>Une image juste</h3><p>Des mots et des visuels qui racontent votre vraie manière de travailler.</p></div><ArrowUpRight size={16}/></article><article><b>02</b><div><h3>Des demandes mieux cadrées</h3><p>Services, zone d’intervention et étapes visibles dès le premier regard.</p></div><ArrowUpRight size={16}/></article><article><b>03</b><div><h3>Un outil à vous</h3><p>Simple à consulter sur mobile, facile à faire évoluer quand votre activité bouge.</p></div><ArrowUpRight size={16}/></article></div></section>
     <section className="demo-section" id="demos"><div className="section-head"><div><span className="tag">Six métiers. Six directions.</span><h2 className="display">Entrez dans l’atelier.</h2></div><p>Chaque démonstration est une piste sur mesure : une identité, une manière de raconter le métier, des outils pensés pour ses clients.</p></div><div className="demo-grid">{demos.map((d,i)=><Link href={`/demo/${d.slug}`} className={`demo-card demo-${d.slug}`} key={d.slug} data-testid={`link-demo-${d.slug}`}><div className="demo-card-image"><img src={d.image} alt={`Exemple de site pour le métier de ${d.trade.toLowerCase()}`} width={1001} height={1024} loading="lazy" decoding="async" /><span className="demo-counter mono">0{i+1} / 06</span><span className="demo-arrow"><ArrowUpRight size={18}/></span></div><div className="demo-card-copy"><div><span className="tag">{d.label}</span><h3 className="display">{d.trade}</h3></div><p>{d.intro}</p></div></Link>)}</div></section>
-    <section className="contact-band" id="contact"><div className="contact-top"><span className="tag">Le premier pas est simple</span><span className="mono">PAS DE FORMULAIRE QUI SE PERD</span></div><h2 className="display">Vous avez un métier.<br/>On a des idées.</h2><p>Pour parler d’un site pour votre activité, écrivez à <a href="mailto:Atelier.atlasforge@gmail.com">Atelier.atlasforge@gmail.com</a>. Le bouton prépare un courriel dans votre messagerie ; vous pourrez le vérifier et l’envoyer vous-même.</p><a className="btn btn-dark" href="mailto:Atelier.atlasforge@gmail.com?subject=Demande%20de%20site%20web%20-%20Atlas%20Forge&body=Bonjour%20Atlas%20Forge%2C%0A%0AJe%20souhaite%20parler%20d%E2%80%99un%20site%20web%20pour%20mon%20activit%C3%A9.%0A%0A" data-testid="button-inquiry">Écrire à Atlas Forge <ArrowUpRight size={16}/></a><svg className="contact-ornament" aria-hidden="true" width="420" height="240" viewBox="0 0 420 240"><text x="0" y="220" fill="currentColor" fontFamily="var(--app-font-serif)" fontWeight="800" fontSize="300" letterSpacing="-30">AF</text></svg></section>
+    <section className="contact-band" id="contact"><div className="contact-top"><span className="tag">Le premier pas est simple</span><span className="mono">PAS DE FORMULAIRE QUI SE PERD</span></div><h2 className="display">Vous avez un métier.<br/>On a des idées.</h2><p>Pour parler d’un site pour votre activité, écrivez à <a href="mailto:Atelier.atlasforge@gmail.com">Atelier.atlasforge@gmail.com</a>. Le bouton prépare un courriel dans votre messagerie ; vous pourrez le vérifier et l’envoyer vous-même.</p><div className="contact-actions"><a className="btn btn-dark" href="mailto:Atelier.atlasforge@gmail.com?subject=Demande%20de%20site%20web%20-%20Atlas%20Forge&body=Bonjour%20Atlas%20Forge%2C%0A%0AJe%20souhaite%20parler%20d%E2%80%99un%20site%20web%20pour%20mon%20activit%C3%A9.%0A%0A" data-testid="button-inquiry">Écrire à Atlas Forge <ArrowUpRight size={16}/></a><button type="button" className="btn btn-outline contact-copy-btn" onClick={handleCopyEmail} data-testid="button-copy-email">{copied ? <><Check size={15}/> Adresse copiée</> : <><Copy size={15}/> Copier l’adresse</>}</button></div><svg className="contact-ornament" aria-hidden="true" width="420" height="240" viewBox="0 0 420 240"><text x="0" y="220" fill="currentColor" fontFamily="var(--app-font-serif)" fontWeight="800" fontSize="300" letterSpacing="-30">AF</text></svg></section>
     <footer className="portfolio-footer"><Link href="/" aria-label="Atlas Forge, accueil"><Mark inverse/></Link><span className="mono">UN SITE QUI A DU MÉTIER.</span><nav className="footer-legal" aria-label="Informations légales"><Link href="/mentions-legales">Mentions légales</Link><Link href="/politique-confidentialite">Confidentialité</Link><Link href="/politique-cookies">Cookies</Link><Link href="/accessibilite">Accessibilité</Link></nav><span className="mono">© ATLAS FORGE · 2026</span></footer>
   </main>;
 }
@@ -216,6 +270,13 @@ function LegalA11y() {
   usePageMetadata('Déclaration d’accessibilité | Atlas Forge', 'Engagement et déclaration d’accessibilité numérique d’Atlas Forge.', { path: '/accessibilite', robots: 'noindex, follow' });
   return <Accessibilite />;
 }
-function Router() { return <RoutedErrorBoundary><Switch><Route path="/" component={Portfolio}/>{demos.map(d=><Route key={d.slug} path={`/demo/${d.slug}`}><DemoSite d={d}/></Route>)}<Route path="/mentions-legales" component={LegalMentions}/><Route path="/politique-confidentialite" component={LegalPrivacy}/><Route path="/politique-cookies" component={LegalCookies}/><Route path="/accessibilite" component={LegalA11y}/><Route component={NotFound}/></Switch></RoutedErrorBoundary> }
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [location]);
+  return null;
+}
+function Router() { return <RoutedErrorBoundary><ScrollToTop/><Switch><Route path="/" component={Portfolio}/>{demos.map(d=><Route key={d.slug} path={`/demo/${d.slug}`}><DemoSite d={d}/></Route>)}<Route path="/mentions-legales" component={LegalMentions}/><Route path="/politique-confidentialite" component={LegalPrivacy}/><Route path="/politique-cookies" component={LegalCookies}/><Route path="/accessibilite" component={LegalA11y}/><Route component={NotFound}/></Switch></RoutedErrorBoundary> }
 function App() { return <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/,'')}><Router/></WouterRouter> }
 export default App;
